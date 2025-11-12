@@ -1,11 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
-</html>
+<?php
+// index.php
+
+require_once __DIR__ . '/controllers/pages.php';
+
+$route = $_GET['route'] ?? '';
+
+switch ($route) {
+    case '':
+    case '/':
+        showHome();
+        break;
+    case 'menu':
+        showMenu();
+        break;
+    case 'specials':
+        showSpecials();
+        break;
+    case 'rewards':
+        showRewards();
+        break;
+    default:
+        http_response_code(404);
+        echo "<h1>404 - Page Not Found</h1>";
+}
+?>
